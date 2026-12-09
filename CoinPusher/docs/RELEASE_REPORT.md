@@ -1,6 +1,6 @@
 # CoinPusher 1.0 Windows x64 RC
 
-本地构建、未签名，未发布。解压运行 dist/CoinPusher-1.0-win64.zip 或双击 dist/CoinPusher-1.0-Setup.exe。直接运行 dist/CoinPusher/CoinPusher.exe。构建脚本 scripts/build.ps1，安装器由 scripts/Setup.cs 编译，首次因 csc 路径分隔符解析失败，已使用 Windows 路径修复。两包最终启动证据见 smoke.txt。长测已按用户确认的 30 分钟标准通过。真实断网运行未测，保留候选版标记。
+本地构建、未签名，未发布。解压运行 dist/CoinPusher-1.0-win64.zip 或双击 dist/CoinPusher-1.0-Setup.exe。直接运行 dist/CoinPusher/CoinPusher.exe。构建脚本 scripts/build.ps1，安装器由 scripts/Setup.cs 编译，首次因 csc 路径分隔符解析失败，已使用 Windows 路径修复。两包最终启动证据见 smoke.txt。长测已按用户确认的 30 分钟标准通过。用户于 2026-12-09 确认断网测试已完成，保留候选版标记。
 
 ## 许可证
 自主代码及程序生成资产使用 Apache-2.0。两个包内都有 LICENSE、NOTICE、THIRD_PARTY_NOTICES.md、DEPENDENCIES.md、ASSET_LICENSES.md 和 licenses/。依据 [Godot 官方许可说明](https://docs.godotengine.org/en/4.5/about/complying_with_licenses.html) 附完整引擎 COPYRIGHT、LICENSE 和 AUTHORS。MPL 证书数据的独立处理见依赖文档。使用官方标签的整树许可及组件版本说明，未独立审计二进制所有链接符号，不作法律保证。
