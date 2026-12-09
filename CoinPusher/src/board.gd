@@ -181,3 +181,10 @@ func reward(q):
 		for offset in hexagon(q[1]):
 			spawn(Vector3(0,y,0)+offset,1.0,0,"jackpot" if q[2] else "tower")
 	return true
+func drop(x,d,n,i):
+	if bodies.size()+n>CAP: return false
+	var px=x*(7.95-d/2)
+	var y=ceiling(px,-4.9,d/2,3.4)
+	if y+(n-1)*0.29>8: return false
+	for j in n: spawn(Vector3(px,y+j*0.29,-4.9),d,0,"manual" if i==0 else "auto")
+	return true
