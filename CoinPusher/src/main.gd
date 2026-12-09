@@ -19,6 +19,8 @@ var invalid=false
 var isolated=false
 var frames=0
 var clock=0
+var applied_mode=-1
+var restore_maximized=false
 func _ready():
 	add_child(board)
 	add_child(ui)
@@ -44,19 +46,30 @@ func _ready():
 		else: board.seed_board()
 	else: board.seed_board()
 	last_save=Time.get_ticks_msec()
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	apply_config()
 	sync_physics()
 	clock=Time.get_ticks_msec()
 func apply_config():
 	var c=game.s.cfg
 	Engine.max_fps=c.fps
-	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-	if c.mode==2:
-		get_window().mode=Window.MODE_FULLSCREEN
-	else:
-		get_window().mode=Window.MODE_WINDOWED
-		get_window().borderless=c.mode==1
 	game.protect()
+	# Maximized is a state of the windowed preference. Do not reset it on unrelated edits.
+	if applied_mode==c.mode: return
+	var window=get_window()
+	if window.mode!=Window.MODE_FULLSCREEN:
+		restore_maximized=window.mode==Window.MODE_MAXIMIZED
+	applied_mode=c.mode
+	if c.mode==2:
+		window.mode=Window.MODE_FULLSCREEN
+		return
+	# Windows must leave maximized state before Godot changes frame styles.
+	if window.mode==Window.MODE_FULLSCREEN or (window.mode==Window.MODE_MAXIMIZED and window.borderless!=(c.mode==1)):
+		window.mode=Window.MODE_WINDOWED
+	if window.borderless!=(c.mode==1):
+		window.borderless=c.mode==1
+	if restore_maximized and window.mode!=Window.MODE_MAXIMIZED:
+		window.mode=Window.MODE_MAXIMIZED
 func clear_input():
 	click=false
 	space=false
@@ -67,6 +80,11 @@ func active():
 	return not invalid and focus and not paused and ui.page<0 and warm==0
 func _input(e):
 	if not is_node_ready() or not focus: return
+	# Godot already removes window stretch and letterboxing before _input.
+	# Convert once from viewport to the same local space used by HUD drawing.
+	if e is InputEventMouse:
+		e=ui.make_input_local(e)
+		ui.mouse=e.position
 	if invalid and not (e is InputEventMouseButton and e.pressed and e.position.y>545 and e.position.y<610): return
 	if e is InputEventKey:
 		if e.keycode==KEY_SPACE and not e.pressed: space=false
@@ -88,7 +106,6 @@ func _input(e):
 			space=true
 			pending=true
 	if e is InputEventMouseMotion:
-		ui.mouse=e.position
 		if ui.drag>=0: ui.slide(e.position.x)
 		if ui.hold and ui.hit(e.position)!=3: ui.hold=0
 		if ui.hit(e.position)>=0: click=false

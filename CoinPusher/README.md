@@ -1,6 +1,10 @@
 # Coin Pusher Simulator 1.0.1
 离线、静音的单人 3D 推币游戏。金币只在游戏中有效。Offline single-player 3D coin pusher. No real money.
 
+## 新手教程 / Quick start
+打开游戏目录下的 CoinPusher-Guide-ZH-EN.pdf，中文第 1–2 页，英文第 3–4 页。源码版见 [双语教程](docs/CoinPusher-Guide-ZH-EN.pdf)。
+Open CoinPusher-Guide-ZH-EN.pdf beside the executable. English starts on page 3. Click 设置 on the left, then the first row under 游戏 to switch to English.
+
 ## 运行 / Run
 Windows 10/11 x64，建议 OpenGL 3.3、中文系统字体、至少 1280×800。实测 Windows 11 10.0.26300、Core Ultra X7 358H、Intel Arc B390。未验证 Windows 10。便携 ZIP 解压全部内容后双击 CoinPusher.exe，保留同目录 PCK。安装程序使用系统 .NET Framework 4.x，安装到 %LOCALAPPDATA%\Programs\CoinPusher 并创建开始菜单快捷方式，无需管理员权限。未签名。卸载时关闭游戏，仅移除安装目录和开始菜单 CoinPusher 快捷方式，存档独立保留。
 Extract the entire portable ZIP and run CoinPusher.exe, or run Setup and launch from Start. Keep the PCK beside the executable. Remove the install folder and shortcut to uninstall. Saves are separate.
@@ -26,4 +30,4 @@ python scripts/tools.py
 Original code uses Apache-2.0. See LICENSE, NOTICE, DEPENDENCIES.md and licenses/ for third-party terms.
 
 ## 1.0.1 机台
-投币端中央梯形凸起，侧墙向前收窄，推板中央平直、两肩后退。出口实际宽度 1.2 / 11.2 / 1.2，界面显示宽度占比，物理回收率取决于币的实际位置。新局铺设 155 枚后随机增加 100 枚。旧版首次读档会把与新机台相交的币移到安全位置，保留 ID、钱包和等级。请退出旧版后使用新版，避免交替读写不同格式的存档。建议升级前备份 profiles 文件夹。
+落币线已后移至投币端中央梯形斜坡上方，侧墙向前收窄，推板中央平直、两肩后退。出口实际宽度 1.2 / 11.2 / 1.2，界面显示宽度占比，物理回收率取决于币的实际位置。新局铺设 155 枚后随机增加 100 枚。旧版首次读档会把与新机台相交的币移到安全位置，保留 ID、钱包和等级。请退出旧版后使用新版，避免交替读写不同格式的存档。建议升级前备份 profiles 文件夹。

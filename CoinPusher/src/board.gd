@@ -44,7 +44,12 @@ const LOSS=(HALF-RETURN_HALF)/2.0
 const MOUTH=RETURN_HALF+LOSS
 const BUMP_Z=-4.55
 const BUMP_TIP=1.65
-const DROP_Z=-3.10
+# Leave the rear wall clear even for a two-diameter giant.
+const DROP_Z=BACK+1.08
+const RAMP_BACK=2.80
+const RAMP_FRONT=1.48
+static func ramp_height(z):
+	return lerpf(RAMP_BACK,RAMP_FRONT,(z-BACK)/(BUMP_Z-BACK))
 const SHOULDER=1.65
 const SETBACK=1.35
 const SLOPE=LOSS/(LIP-BACK)
@@ -58,7 +63,7 @@ static func nose(x):
 	return -SETBACK*clampf((absf(x)-SHOULDER)/(HALF-SHOULDER),0,1)
 
 # A convex footprint generates both the visible faces and the Jolt hull.
-func prism(points,lo,hi,color,body=null,solid=true,collision_top=0.0):
+func prism(points,lo,hi,color,body=null,solid=true,slope=false):
 	if body==null:
 		body=StaticBody3D.new()
 		add_child(body)
@@ -69,8 +74,11 @@ func prism(points,lo,hi,color,body=null,solid=true,collision_top=0.0):
 	var vertices=[]
 	for y in [lo,hi]:
 		for p in points:
-			vertices.append(Vector3(p.x,y,p.y))
-			hull.append(Vector3(p.x,collision_top if y==hi and collision_top>hi else y,p.y))
+			var height=y
+			if slope and y==hi: height=ramp_height(p.y)
+			var vertex=Vector3(p.x,height,p.y)
+			vertices.append(vertex)
+			hull.append(vertex)
 	var n=points.size()
 	for i in range(1,n-1):
 		for j in [0,i+1,i,n,n+i,n+i+1]: st.add_vertex(vertices[j])
@@ -103,8 +111,9 @@ func machine():
 	box(Vector3(0,11.29,-6.5),Vector3(16,20,0.4),"")
 	box(Vector3(0,1.7,-6.5),Vector3(16,0.84,0.4),"233951",false)
 	var bumper=[Vector2(-RETURN_HALF,BACK),Vector2(RETURN_HALF,BACK),Vector2(BUMP_TIP,BUMP_Z),Vector2(-BUMP_TIP,BUMP_Z)]
-	prism(bumper,1.29,2.16,"284663",null,true,22)
-	prism(bumper,2.16,2.23,"75c5d6",null,false)
+	var ramp=prism(bumper,1.29,RAMP_BACK,"75c5d6",null,true,true)
+	ramp.physics_material_override=PhysicsMaterial.new()
+	ramp.physics_material_override.friction=0.22
 	for side in [-1,1]:
 		var wall=[Vector2(side*HALF,BACK),Vector2(side*(HALF+0.86),BACK),Vector2(side*(MOUTH+0.86),LIP),Vector2(side*MOUTH,LIP)]
 		if side<0: wall.reverse()

@@ -6,6 +6,8 @@ const MINT=Color("51f2c2")
 const WHITE=Color("e8f4ff")
 const RED=Color("ff7782")
 const CENTERS=[Vector2(99,164),Vector2(99,322),Vector2(99,480),Vector2(99,638),Vector2(1181,164),Vector2(1181,322),Vector2(1181,480)]
+const BUTTON_RADIUS=60
+const BUTTON_PIXEL=4
 var host
 var font=SystemFont.new()
 var page=-1
@@ -29,9 +31,15 @@ func panel(x,y,w,h,col=INK):
 func toast(t):
 	message=t
 	until=Time.get_ticks_msec()+3200
+func button_span(y):
+	return BUTTON_PIXEL*roundi(sqrt(BUTTON_RADIUS*BUTTON_RADIUS-y*y)/BUTTON_PIXEL)
 func hit(p):
-	for i in 7:
-		if p.distance_to(CENTERS[i])<=60: return i
+	for i in CENTERS.size():
+		var delta=p-CENTERS[i]
+		if delta.length_squared()<=BUTTON_RADIUS*BUTTON_RADIUS: return i
+		if absf(delta.y)>=BUTTON_RADIUS: continue
+		var y=floori(delta.y/BUTTON_PIXEL)*BUTTON_PIXEL
+		if absf(delta.x)<=button_span(y): return i
 	return -1
 func effect(i,l):
 	if i==0: return "%.1fs × %d"%[maxf(1,10-l*0.1),clampi(l-89,1,10)]
@@ -47,7 +55,8 @@ func _draw():
 	label(480,49,"%s   %d"%[tr2("钱包","COINS"),s.wallet],27,GOLD)
 	label(758,36,"%s   %s"%[titles[0],effect(0,s.levels[0])],18,MINT)
 	label(758,65,tr2("等待空间","WAITING FOR SPACE") if g.blocked else "%s   %d%%   %.1fs"%[titles[1],mini(s.levels[1],10),(600-s.tower)/60.0],17)
-	for i in 7:
+	var hover=hit(mouse)
+	for i in CENTERS.size():
 		var p=CENTERS[i]
 		var j=[0,1,-1,-1,2,-1,-1][i]
 		var col=GOLD if j>=0 else MINT
@@ -59,16 +68,16 @@ func _draw():
 			if s.wallet<g.price(j): col=Color("a9bbce")
 		if i==3: foot=tr2("长按退出","HOLD EXIT")
 		if i==6: foot=("ON" if s.auto else "OFF") if s.unlocked else tr2("锁 5000","LOCK 5000")
-		for y in range(-60,60,4):
-			var dx=4*roundi(sqrt(3600-y*y)/4.0)
-			panel(p.x-dx,p.y+y,dx*2,4,col if hit(mouse)==i or (i==0 and s.levels[0]==100) else EDGE)
+		for y in range(-BUTTON_RADIUS,BUTTON_RADIUS,BUTTON_PIXEL):
+			var dx=button_span(y)
+			panel(p.x-dx,p.y+y,dx*2,BUTTON_PIXEL,col if hover==i or (i==0 and s.levels[0]==100) else EDGE)
 		draw_circle(p,54,INK)
 		label(p.x,p.y-(10 if foot else 0),title,17,WHITE,110)
 		if foot: label(p.x,p.y+17,foot,15,col,108)
 		if i==3 and hold: draw_arc(p,62,-PI/2,-PI/2+TAU*minf(1,(now-hold)/1000.0),64,GOLD,6)
 	for i in (2 if s.auto else 1):
 		var px=(host.aim if i==0 else g.scan_x())*host.board.limit(2.0 if s.buff[1] else 1.0)
-		var p=host.board.camera.unproject_position(Vector3(px,3.4,host.board.DROP_Z))
+		var p=host.board.camera.unproject_position(Vector3(px,host.board.ramp_height(host.board.DROP_Z)+0.48,host.board.DROP_Z))
 		var col=MINT if i else GOLD
 		for row in 5: panel(p.x-12+row*2,p.y-24+row*4,24-row*4,4,col)
 		draw_circle(p,7,col,false,3)
@@ -88,7 +97,6 @@ func _draw():
 	for i in 2:
 		if s.buff[i]>0: buffs.append("%s  %.1fs"%[[tr2("双倍","DOUBLE"),tr2("巨型","GIANT")][i],s.buff[i]/60.0])
 	label(640,769,"     ".join(buffs) if buffs else tr2("点击或空格投币     ESC 暂停","CLICK / SPACE   DROP      ESC   PAUSE"),14,GOLD,560)
-	var hover=hit(mouse)
 	if hover in [0,1,4] and page<0:
 		var i=[0,1,4].find(hover)
 		var l=s.levels[i]
