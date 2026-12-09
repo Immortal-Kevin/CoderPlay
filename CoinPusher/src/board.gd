@@ -121,7 +121,7 @@ func batch(key,r,h,color):
 		mesh.bottom_radius=r
 		mesh.height=h
 		mesh.material=material(color)
-		mm.mesh=mesh
+		mm.mesh=stamp(int(key/3),r/0.387) if key%3==2 else mesh
 		node.multimesh=mm
 		add_child(node)
 		batches[key]=mm
@@ -132,13 +132,13 @@ func render():
 		var key=i.k+10 if i.d==2.0 else i.k
 		var n=counts.get(key,0)
 		var t=i.b.transform
-		for j in 2:
-			var mm=batch(key*2+j,i.d*(0.5 if j==0 else 0.387),H+j*0.012,COLORS[i.k] if j==0 else ("d48016" if i.k==0 else "312d51"))
+		for j in 3:
+			var mm=batch(key*3+j,i.d*(0.5 if j==0 else 0.387),H+j*0.012,COLORS[i.k] if j==0 else ("d48016" if i.k==0 else "312d51"))
 			if n>=mm.instance_count:
 				mm.instance_count=8192
 			mm.set_instance_transform(n,t)
 		counts[key]=n+1
-	for k in batches: batches[k].visible_instance_count=counts.get(k>>1,0)
+	for k in batches: batches[k].visible_instance_count=counts.get(int(k/3),0)
 
 const CAP=1600
 func shrink():
@@ -188,3 +188,18 @@ func drop(x,d,n,i):
 	if y+(n-1)*0.29>8: return false
 	for j in n: spawn(Vector3(px,y+j*0.29,-4.9),d,0,"manual" if i==0 else "auto")
 	return true
+
+func stamp(k,d):
+	var st=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var patterns=[["010","110","010","010","111"],["111","001","111","100","111"],["00100","01110","11111","00100","00100"],["00100","11111","01110","11011","10001"],["01110","11011","10001","11011","01110"]]
+	var pattern=patterns[k%10]
+	for y in 5:
+		for x in pattern[y].length():
+			if pattern[y][x]=="0": continue
+			for side in [-1,1]:
+				for v in [Vector2(0,0),Vector2(1,0),Vector2(1,1),Vector2(0,0),Vector2(1,1),Vector2(0,1)]:
+					st.set_normal(Vector3.UP*side)
+					st.add_vertex(Vector3((x+v.x-pattern[y].length()*0.5)*0.085*d,0.129*side,(y+v.y-2.5)*0.085*d*side))
+	st.set_material(material("ffd975" if k%10==0 else COLORS[k%10]))
+	return st.commit()
