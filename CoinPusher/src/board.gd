@@ -140,3 +140,44 @@ func render():
 		counts[key]=n+1
 	for k in batches: batches[k].visible_instance_count=counts.get(k>>1,0)
 
+const CAP=1600
+func shrink():
+	for item in bodies.values():
+		if item.d==2.0:
+			item.b.get_child(0).shape=shapes[1.0]
+			item.b.mass=1.0
+			item.b.sleeping=false
+			item.d=1.0
+func ceiling(x,z,r,base):
+	var y=base
+	for item in bodies.values():
+		var b=item.b
+		var p=b.position
+		if Vector2(x-p.x,z-p.z).length()>r+item.d*0.5+0.15: continue
+		var a=absf(b.basis.y.y)
+		y=maxf(y,p.y+0.12*a+0.5*item.d*sqrt(maxf(0,1-a*a))+0.22)
+	return y
+static func hexagon(n):
+	var r=1 if n<=50 else (2 if n<=150 else (3 if n<=350 else 4))
+	var layer=[Vector3.ZERO]
+	for ring in range(1,r+1):
+		for j in ring:
+			for side in [0,3,1,4,2,5]:
+				var a=Vector3.RIGHT.rotated(Vector3.UP,side*PI/3)
+				var b=Vector3.RIGHT.rotated(Vector3.UP,(side+1)*PI/3)
+				layer.append((a*(ring-j)+b*j)*1.015)
+	var result=[]
+	for i in n: result.append(layer[i%layer.size()]+Vector3.UP*(i/layer.size())*0.26)
+	return result
+func reward(q):
+	if bodies.size()+q[1]>CAP: return false
+	if q[0]>0:
+		var y=ceiling(0,-4.9,0.6,3.4)
+		if y>8: return false
+		spawn(Vector3(0,y,-4.9),1.2,q[0],"special")
+	else:
+		var y=ceiling(0,0,4.7,3.5)
+		if y>9: return false
+		for offset in hexagon(q[1]):
+			spawn(Vector3(0,y,0)+offset,1.0,0,"jackpot" if q[2] else "tower")
+	return true
