@@ -1,0 +1,4 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+stable count 308 max speed 0.0
+P1 count 284 win 18 loss 6 leaks 0 inverted frames 33

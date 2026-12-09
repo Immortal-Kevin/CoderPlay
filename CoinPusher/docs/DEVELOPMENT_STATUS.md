@@ -1,3 +1,4 @@
 # CoinPusher V1.0
 P0 进行中。已读取冻结规格及指令。Windows x64 / Intel Arc B390，使用 scripts/tools.py 分段获取 Godot 4.5.1 和官方 Windows release 模板，ZIP CRC 校验。P1–P8 尚未验收。
 P0 PASS。刚体由 Z=0 推至 1.538565，核显 60 FPS 瞬时读数，PCK 3656 B。开始 P1。
+P1 PASS。tests/p1.gd，种子421，见 p1.txt。上层96+下层112+随机100，稳定90步，推板三周期，边界归中央。
