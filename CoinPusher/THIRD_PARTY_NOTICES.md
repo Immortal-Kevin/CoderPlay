@@ -1,0 +1,5 @@
+# Third-party notices
+Godot Engine 4.5.1 stable, copyright Juan Linietsky, Ariel Manzur and Godot Engine contributors. Full engine license and attribution in licenses/Godot-LICENSE.txt and licenses/Godot-AUTHORS.md. See licenses/Godot-COPYRIGHT.txt for upstream copyright holders, complete component notices, font credits and license texts. These include Jolt Physics (MIT), FreeType (FTL), HarfBuzz, libpng, zlib and the engine's built-in fonts. The upstream inventory covers the source tree including editor-only components. Inclusion in that inventory does not indicate use by the game.
+
+The unmodified Mozilla CA certificate data bundled by upstream is separately covered by MPL 2.0. The corresponding source data is provided at licenses/ca-certificates.crt.txt, with license at licenses/MPL-2.0.txt. No changes were made to the covered file. No additional restrictions apply to the covered source. The game does not initiate network requests. Other files retain their respective terms.
+For attribution, source versions and URLs see licenses/Godot-thirdparty.md and DEPENDENCIES.md. No system fonts or Windows libraries are redistributed.

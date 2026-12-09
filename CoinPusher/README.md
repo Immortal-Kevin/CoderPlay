@@ -1,0 +1,26 @@
+# Coin Pusher Simulator 1.0
+离线、静音的单人 3D 推币游戏。金币只在游戏中有效。Offline single-player 3D coin pusher. No real money.
+
+## 运行 / Run
+Windows 10/11 x64，建议 OpenGL 3.3、中文系统字体、至少 1280×800。实测 Windows 11 10.0.26300、Core Ultra X7 358H、Intel Arc B390。未验证 Windows 10。便携 ZIP 解压全部内容后双击 CoinPusher.exe，保留同目录 PCK。安装程序使用系统 .NET Framework 4.x，安装到 %LOCALAPPDATA%\Programs\CoinPusher 并创建开始菜单快捷方式，无需管理员权限。未签名。卸载时关闭游戏，仅移除安装目录和开始菜单 CoinPusher 快捷方式，存档独立保留。
+Extract the entire portable ZIP and run CoinPusher.exe, or run Setup and launch from Start. Keep the PCK beside the executable. Remove the install folder and shortcut to uninstall. Saves are separate.
+
+## 操作 / Controls
+鼠标横移，点击或长按场景、按空格投币。中央绿色出口回收，红色损失。两侧按钮升级、暂停与切换自动投币，悬停查看升级效果。ESC 暂停或关闭设置。设置首行切换语言。最低余额点击后用退格和数字修改。短按保存，长按一秒保存退出。窗口关闭自动存档。
+Move horizontally and click, hold or use Space to drop. Green returns coins. Red loses them. Hover upgrades for details. ESC pauses or closes settings. Switch language in Settings > Game. Edit reserve with digits and Backspace. Tap Save or hold for one second to save and exit. Auto stays off after hitting the reserve.
+
+## 存档 / Saves
+两个版本共用 %APPDATA%\CoinPusher\profiles。最高编号 .cps 为主档，另留三份有效备份。自动回退损坏主档，重开前二次确认，旧档隔离至 archive 子目录。复制存档前关闭游戏。崩溃后若无法启动且确定没有游戏进程，请检查 profiles\writer 内 pid 是否过期。离线产币最多一小时。
+Both builds share numbered snapshots. The latest valid snapshot loads automatically. Close the game before copying saves. Offline income is capped at one hour.
+
+## 构建 / Build
+在源码根目录用 PowerShell 7 执行以下命令，首次准备工具需要联网。取得工具后可离线重建。
+~~~powershell
+python scripts/tools.py
+./scripts/test.ps1
+./scripts/build.ps1
+./scripts/bench.ps1
+./scripts/soak.ps1
+~~~
+最后两条分别是核显压力测试和独立后台八小时测试。报告见源码 docs。生产上限 1600，拥挤时暂缓生成，不保证极限投币吞吐。未验证所有硬件或显示缩放。无 Steam SDK。
+Original code uses Apache-2.0. See LICENSE, NOTICE, DEPENDENCIES.md and licenses/ for third-party terms.
