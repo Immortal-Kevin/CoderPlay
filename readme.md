@@ -12,6 +12,7 @@ CoderPlay 收集可在本地运行的小工具，目标是在没有网络时也�
 | --- | --- |
 | AIsharpner | 本地照片锐化、细节增强与分辨率调整。 |
 | CarCoating DIY | 车膜设计素材处理、三维建模、渲染与成品检查脚本。 |
+| [CoinPusher](CoinPusher/) | Windows 离线 3D 推币游戏。瞄准落点，让双层推板把金币推入回收口，收集特殊币并解锁自动投币。支持中英文。 [下载 v1.0.1](https://github.com/Immortal-Kevin/CoderPlay/releases/tag/coinpusher-v1.0.1) |
 | [Desktop Cleaner](Desktop%20Cleaner/) | 桌面图标网格整理与布局恢复，适用于 Windows 11；目前通过主屏实测，副屏支持仍待完善。 |
 | [Desktop Goose](Desktop%20Goose/) | Windows 11 本地桌面宠物，支持活动范围设置、产蛋孵化、家族记录与存档备份。 |
 | [FFT Playground](FFT%20Playground/) | 离线振动信号模拟、FFT 频谱与包络分析教学工具，支持中英文界面。 |
@@ -34,6 +35,7 @@ CoderPlay brings together small local utilities for everyday tasks, including us
 | --- | --- |
 | AIsharpner | Local photo sharpening, detail enhancement and resizing. |
 | CarCoating DIY | Scripts for vehicle-wrap assets, 3D modeling, rendering and output checks. |
+| [CoinPusher](CoinPusher/) | An offline 3D coin pusher for Windows. Aim your drops across two tiers, collect special coins and unlock automatic play. Available in Chinese and English. [Download v1.0.1](https://github.com/Immortal-Kevin/CoderPlay/releases/tag/coinpusher-v1.0.1) |
 | [Desktop Cleaner](Desktop%20Cleaner/) | Desktop icon grid arrangement and layout restoration for Windows 11; tested on the primary display, with secondary-display support still being refined. |
 | [Desktop Goose](Desktop%20Goose/) | A local Windows 11 desktop pet with configurable roaming areas, egg laying and hatching, family records and save backups. |
 | [FFT Playground](FFT%20Playground/) | Offline vibration signal simulation, FFT spectra and envelope analysis for learning, with Chinese and English interfaces. |
@@ -56,6 +58,7 @@ CoderPlay は、インターネットに接続できないときにも日常の�
 | --- | --- |
 | AIsharpner | 写真のローカル鮮鋭化、細部補正、サイズ変更。 |
 | CarCoating DIY | カーラッピング素材の処理、3D モデリング、レンダリング、成果物の確認。 |
+| [CoinPusher](CoinPusher/) | Windows 向けのオフライン 3D コインプッシャー。落とす位置を狙い、2 段の台でコインを押し出そう。特殊コインを集め、自動投入も解放できます。中国語・英語対応。 [v1.0.1 をダウンロード](https://github.com/Immortal-Kevin/CoderPlay/releases/tag/coinpusher-v1.0.1) |
 | [Desktop Cleaner](Desktop%20Cleaner/) | Windows 11 のデスクトップアイコンをグリッドに整列し、元の配置を復元。メイン画面で動作確認済みで、サブ画面への対応は改善中。 |
 | [Desktop Goose](Desktop%20Goose/) | Windows 11 用ローカルデスクトップペット。活動範囲の設定、産卵・孵化、家族記録、セーブデータのバックアップに対応。 |
 | [FFT Playground](FFT%20Playground/) | 振動信号のシミュレーション、FFT スペクトル、包絡線解析を学ぶオフラインツール。中国語・英語 UI に対応。 |
@@ -78,6 +81,7 @@ CoderPlay는 인터넷 연결 없이도 일상적인 작업에 활용할 수 있
 | --- | --- |
 | AIsharpner | 로컬 사진 선명도 개선, 세부 묘사 향상 및 크기 조정. |
 | CarCoating DIY | 차량 래핑 소재 처리, 3D 모델링, 렌더링 및 결과물 검증 스크립트. |
+| [CoinPusher](CoinPusher/) | Windows용 오프라인 3D 코인 푸셔 게임. 투입 위치를 조절해 2단 발판 위의 코인을 밀어내고, 특수 코인을 모아 보세요. 자동 투입 기능을 잠금 해제할 수 있습니다. 중국어와 영어를 지원합니다. [v1.0.1 다운로드](https://github.com/Immortal-Kevin/CoderPlay/releases/tag/coinpusher-v1.0.1) |
 | [Desktop Cleaner](Desktop%20Cleaner/) | Windows 11 바탕 화면 아이콘의 격자 정렬과 원래 배치 복원. 주 모니터에서 검증했으며 보조 모니터 지원은 개선 중. |
 | [Desktop Goose](Desktop%20Goose/) | Windows 11 로컬 바탕 화면 반려동물. 활동 범위 설정, 알 낳기와 부화, 가족 기록 및 저장 데이터 백업 지원. |
 | [FFT Playground](FFT%20Playground/) | 진동 신호 시뮬레이션, FFT 스펙트럼 및 포락선 분석을 학습하는 오프라인 도구. 중국어·영어 UI 지원. |
@@ -100,6 +104,7 @@ CoderPlay объединяет локальные утилиты для повс
 | --- | --- |
 | AIsharpner | Локальное повышение резкости и детализации фотографий, изменение размера. |
 | CarCoating DIY | Скрипты подготовки материалов для автомобильных плёнок, 3D-моделирования, рендеринга и проверки результатов. |
+| [CoinPusher](CoinPusher/) | Трёхмерный симулятор монетного автомата для Windows. Выбирайте точку сброса, сдвигайте монеты с двух ярусов, собирайте особые монеты и открывайте автоматическую подачу. Игра работает без интернета. Интерфейс на китайском и английском языках. [Скачать v1.0.1](https://github.com/Immortal-Kevin/CoderPlay/releases/tag/coinpusher-v1.0.1) |
 | [Desktop Cleaner](Desktop%20Cleaner/) | Упорядочивание значков рабочего стола Windows 11 по сетке и восстановление расположения. Проверено на основном экране; поддержка дополнительного экрана дорабатывается. |
 | [Desktop Goose](Desktop%20Goose/) | Локальный настольный питомец для Windows 11 с настройкой зоны прогулок, откладыванием и высиживанием яиц, семейной историей и резервным копированием сохранений. |
 | [FFT Playground](FFT%20Playground/) | Офлайн-инструмент для изучения моделирования вибрационных сигналов, спектров FFT и анализа огибающей, с китайским и английским интерфейсами. |
@@ -122,6 +127,7 @@ CoderPlay reúne pequeñas herramientas locales para tareas cotidianas, incluso 
 | --- | --- |
 | AIsharpner | Mejora local de nitidez y detalle fotográfico, y cambio de tamaño. |
 | CarCoating DIY | Scripts para preparar diseños de vinilos para vehículos, modelar en 3D, renderizar y revisar resultados. |
+| [CoinPusher](CoinPusher/) | Juego de empujar monedas en 3D para Windows, sin conexión. Elige dónde soltar las monedas en dos niveles, recoge monedas especiales y desbloquea el lanzamiento automático. Disponible en chino e inglés. [Descargar v1.0.1](https://github.com/Immortal-Kevin/CoderPlay/releases/tag/coinpusher-v1.0.1) |
 | [Desktop Cleaner](Desktop%20Cleaner/) | Organización en cuadrícula y restauración de iconos del escritorio de Windows 11. Probado en la pantalla principal; la compatibilidad con pantallas secundarias sigue en desarrollo. |
 | [Desktop Goose](Desktop%20Goose/) | Mascota de escritorio local para Windows 11, con zona de movimiento configurable, puesta e incubación de huevos, registro familiar y copias de seguridad de las partidas. |
 | [FFT Playground](FFT%20Playground/) | Herramienta educativa sin conexión para simular señales de vibración y analizar espectros FFT y envolventes, con interfaz en chino e inglés. |
