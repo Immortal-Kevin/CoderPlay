@@ -36,7 +36,7 @@ func run():
 	root.add_child(b2)
 	assert(st.restore(d,g2,b2,4000000)==360)
 	assert(g2.s.mint==923 and g2.s.scan==275 and g2.s.buff==g.s.buff and g2.s.queue==g.s.queue and g.rng.state==g2.rng.state)
-	assert(b2.phase==88 and b2.bodies.size()==308 and b2.bodies[7].b.linear_velocity==Vector3.ONE)
+	assert(b2.phase==88 and b2.bodies.size()==b.bodies.size() and b2.bodies[7].b.linear_velocity==Vector3.ONE)
 	assert(st.save(g2,b2,true,4000000))
 	for dt in [-1,0,1000,3540000,3600000,3700000]:
 		var t=st.latest()

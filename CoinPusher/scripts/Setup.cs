@@ -12,7 +12,7 @@ class Setup {
         string folder = test ? Path.Combine(Environment.CurrentDirectory,"install-test")
             : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","CoinPusher");
         try {
-            if (!test && MessageBox.Show("安装 CoinPusher / Install CoinPusher?\n"+folder,"CoinPusher 1.0",MessageBoxButtons.OKCancel)!=DialogResult.OK) return 1;
+            if (!test && MessageBox.Show("安装 CoinPusher / Install CoinPusher?\n"+folder,"CoinPusher 1.0.1",MessageBoxButtons.OKCancel)!=DialogResult.OK) return 1;
             string root = Path.GetFullPath(folder) + Path.DirectorySeparatorChar;
             if (Directory.Exists(root) && Directory.GetFileSystemEntries(root).Length>0 && !File.Exists(Path.Combine(root,"CoinPusher.pck")))
                 throw new IOException("非空目录 / Destination in use");

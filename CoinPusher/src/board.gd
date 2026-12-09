@@ -35,11 +35,93 @@ func box(pos,size,color,solid=true,moving=false):
 		mesh.material_override=material(color)
 		b.add_child(mesh)
 	return b
+# X is lateral. Positive Z points toward the collection lip.
+const BACK=-6.3
+const LIP=7.2
+const HALF=8.0
+const RETURN_HALF=5.6
+const LOSS=(HALF-RETURN_HALF)/2.0
+const MOUTH=RETURN_HALF+LOSS
+const BUMP_Z=-4.55
+const BUMP_TIP=1.65
+const DROP_Z=-3.10
+const SHOULDER=1.65
+const SETBACK=1.35
+const SLOPE=LOSS/(LIP-BACK)
+static func width_at(z):
+	return HALF-clampf(z-BACK,0.0,LIP-BACK)*SLOPE
+static func limit(d):
+	return width_at(DROP_Z)-d*0.5-0.06
+static func rear(x):
+	return lerpf(BUMP_Z,BACK,clampf((absf(x)-BUMP_TIP)/(RETURN_HALF-BUMP_TIP),0,1))
+static func nose(x):
+	return -SETBACK*clampf((absf(x)-SHOULDER)/(HALF-SHOULDER),0,1)
+
+# A convex footprint generates both the visible faces and the Jolt hull.
+func prism(points,lo,hi,color,body=null,solid=true,collision_top=0.0):
+	if body==null:
+		body=StaticBody3D.new()
+		add_child(body)
+	var hull=PackedVector3Array()
+	var st=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
+	var vertices=[]
+	for y in [lo,hi]:
+		for p in points:
+			vertices.append(Vector3(p.x,y,p.y))
+			hull.append(Vector3(p.x,collision_top if y==hi and collision_top>hi else y,p.y))
+	var n=points.size()
+	for i in range(1,n-1):
+		for j in [0,i+1,i,n,n+i,n+i+1]: st.add_vertex(vertices[j])
+	for i in n:
+		var k=(i+1)%n
+		for j in [i,k,k+n,i,k+n,i+n]: st.add_vertex(vertices[j])
+	st.generate_normals()
+	var mesh=MeshInstance3D.new()
+	mesh.mesh=st.commit()
+	mesh.material_override=material(color)
+	body.add_child(mesh)
+	if solid:
+		var c=CollisionShape3D.new()
+		c.shape=ConvexPolygonShape3D.new()
+		c.shape.points=hull
+		c.shape.margin=0.006
+		body.add_child(c)
+	return body
+func machine():
+	prism([Vector2(-HALF,BACK),Vector2(HALF,BACK),Vector2(MOUTH,LIP),Vector2(-MOUTH,LIP)],-1.1,0,"233951")
+	plate=AnimatableBody3D.new()
+	plate.position=Vector3(0,0.65,-4.6)
+	add_child(plate)
+	var outline=[Vector2(-HALF,-3.8),Vector2(HALF,-3.8),Vector2(HALF,4.6-SETBACK),Vector2(SHOULDER,4.6),Vector2(-SHOULDER,4.6),Vector2(-HALF,4.6-SETBACK)]
+	prism(outline,-0.62,0.62,"42607a",plate)
+	for i in range(2,5):
+		var a=outline[i]
+		var b=outline[i+1]
+		prism([a,b,b-Vector2(0,0.09),a-Vector2(0,0.09)],0.62,0.624,"89d4dd",plate,false)
+	box(Vector3(0,11.29,-6.5),Vector3(16,20,0.4),"")
+	box(Vector3(0,1.7,-6.5),Vector3(16,0.84,0.4),"233951",false)
+	var bumper=[Vector2(-RETURN_HALF,BACK),Vector2(RETURN_HALF,BACK),Vector2(BUMP_TIP,BUMP_Z),Vector2(-BUMP_TIP,BUMP_Z)]
+	prism(bumper,1.29,2.16,"284663",null,true,22)
+	prism(bumper,2.16,2.23,"75c5d6",null,false)
+	for side in [-1,1]:
+		var wall=[Vector2(side*HALF,BACK),Vector2(side*(HALF+0.86),BACK),Vector2(side*(MOUTH+0.86),LIP),Vector2(side*MOUTH,LIP)]
+		if side<0: wall.reverse()
+		prism(wall,-1.15,1.77,"284663",null,false)
+		prism(wall,1.77,1.87,"75c5d6",null,false)
+		# Continue the wall past the lip to constrain coins until settlement.
+		var rail=prism(wall,-4,22,"284663")
+		rail.visible=false
+		box(Vector3((MOUTH+0.43)*side,9,10.2),Vector3(0.86,26,6),"")
+		box(Vector3(side*(RETURN_HALF+LOSS/2),-0.65,7.7),Vector3(LOSS,0.22,1),"ed485d",false)
+	box(Vector3(0,-0.65,7.7),Vector3(RETURN_HALF*2,0.22,1),"25deac",false)
 func _ready():
 	add_child(camera)
 	camera.position=Vector3(0,20,19)
-	camera.look_at(Vector3(0,0.9,1.2))
-	camera.fov=39
+	camera.look_at(Vector3(0,0.9,0.65))
+	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
+	camera.size=17.5
 	var sun=DirectionalLight3D.new()
 	sun.rotation_degrees=Vector3(-52,-32,0)
 	sun.light_energy=1.6
@@ -50,16 +132,7 @@ func _ready():
 	env.ambient_light_color=Color.WHITE
 	env.ambient_light_energy=0.64
 	camera.environment=env
-	box(Vector3(0,-0.55,0),Vector3(16,1.1,14.4),"233951")
-	plate=box(Vector3(0,0.65,-4.6),Vector3(16,1.24,9.2),"42607a",true,true)
-	box(Vector3(0,11.29,-6.5),Vector3(16,20,0.4),"")
-	box(Vector3(0,1.6,-6.5),Vector3(16,0.6,0.4),"233951",false)
-	for side in [-1,1]:
-		box(Vector3(8.25*side,9,0),Vector3(0.5,26,26),"")
-		box(Vector3(8.25*side,0.25,0.4),Vector3(0.5,2.8,14.4),"284663",false)
-		box(Vector3(8.25*side,1.69,0.4),Vector3(0.51,0.1,14.4),"75c5d6",false)
-		box(Vector3(side*6.8,-0.65,7.7),Vector3(2.4,0.22,1),"ed485d",false)
-	box(Vector3(0,-0.65,7.7),Vector3(11.2,0.22,1),"25deac",false)
+	machine()
 	for d in [1.0,1.2,2.0]:
 		var s=CylinderShape3D.new()
 		s.height=H
@@ -68,13 +141,42 @@ func _ready():
 		shapes[d]=s
 func seed_board():
 	var extra=[]
-	for row in 13:
-		for col in 16:
-			var p=Vector3((col-7.5)*1.0,0.13+(1.27 if row<6 else 0.0),-5.65+row*1.02 if row<6 else 0.56+(row-6)*1.02)
-			spawn(p)
-			if row!=12 and row!=5: extra.append(p)
+	for upper in [true,false]:
+		for row in (6 if upper else 7):
+			var z=(-5.65 if upper else 0.56)+row*1.02
+			var cols=floori(2*width_at(z)-0.025)
+			for col in cols:
+				var x=col-(cols-1)*0.5
+				if upper and (z<rear(x)+0.56 or z>nose(x)-0.52): continue
+				var p=Vector3(x,1.40 if upper else 0.13,z)
+				spawn(p)
+				if row!=(5 if upper else 6): extra.append(p)
 	extra.shuffle()
 	for i in 100: spawn(extra[i]+Vector3.UP*0.26)
+# Re-seat only legacy coins intersecting a new obstacle, without changing IDs.
+func migrate_legacy():
+	var displaced=[]
+	for item in bodies.values():
+		var p=item.b.position
+		var r=sqrt(item.d*item.d*0.25+H*H*0.25)
+		if p.y< -0.5: continue
+		if absf(p.x)+r*1.005>width_at(p.z) or p.z<rear(p.x)+1.10*r:
+			displaced.append(item)
+	for item in displaced:
+		var rb=item.b
+		var p=rb.position
+		var r=item.d*0.5
+		p.z=maxf(p.z,BUMP_Z+r+0.1)
+		var edge=width_at(p.z)-r-0.07
+		p.x=clampf(p.x,-edge,edge)
+		var floor_y=1.50 if p.z<plate.position.z+4.6+r else 0.24
+		p.y=ceiling(p.x,p.z,r,floor_y)
+		rb.transform=Transform3D(Basis.IDENTITY,p)
+		rb.linear_velocity=Vector3.ZERO
+		rb.angular_velocity=Vector3.ZERO
+		rb.sleeping=false
+	return displaced.size()
+
 func spawn(p,d=1.0,kind=0,source="initial",id=0):
 	var b=RigidBody3D.new()
 	var c=CollisionShape3D.new()
@@ -95,14 +197,14 @@ func move_plate():
 	phase=(phase+1)%150
 	plate.position.z=-4.6+1.0-cos(TAU*phase/150.0)
 static func center(x):
-	return abs(x)<=5.6
+	return abs(x)<=RETURN_HALF
 func collect():
 	var exits=[]
 	for id in bodies.keys():
 		var item=bodies[id]
 		var b=item.b
 		var p=b.position
-		if abs(p.x)>8.05 or (p.y< -0.5 and p.z<6.9): leaks+=1
+		if abs(p.x)>width_at(p.z)+0.05 or (p.y< -0.5 and p.z<6.9): leaks+=1
 		if b.basis.y.y<0: flips+=1
 		if p.y< -0.5 and p.z>=6.9:
 			exits.append([id,item.k,center(p.x)])
@@ -172,9 +274,9 @@ static func hexagon(n):
 func reward(q):
 	if bodies.size()+q[1]>CAP: return false
 	if q[0]>0:
-		var y=ceiling(0,-4.9,0.6,3.4)
+		var y=ceiling(0,DROP_Z,0.6,3.4)
 		if y>14: return false
-		spawn(Vector3(0,y,-4.9),1.2,q[0],"special")
+		spawn(Vector3(0,y,DROP_Z),1.2,q[0],"special")
 	else:
 		var y=ceiling(0,0,4.7,3.5)
 		if y>14: return false
@@ -183,10 +285,10 @@ func reward(q):
 	return true
 func drop(x,d,n,i):
 	if bodies.size()+n>CAP: return false
-	var px=x*(7.95-d/2)
-	var y=ceiling(px,-4.9,d/2,3.4)
+	var px=x*limit(d)
+	var y=ceiling(px,DROP_Z,d/2,3.4)
 	if y+(n-1)*0.29>8: return false
-	for j in n: spawn(Vector3(px,y+j*0.29,-4.9),d,0,"manual" if i==0 else "auto")
+	for j in n: spawn(Vector3(px,y+j*0.29,DROP_Z),d,0,"manual" if i==0 else "auto")
 	return true
 
 func stamp(k,d):
@@ -203,3 +305,5 @@ func stamp(k,d):
 					st.add_vertex(Vector3((x+v.x-pattern[y].length()*0.5)*0.085*d,0.129*side,(y+v.y-2.5)*0.085*d*side))
 	st.set_material(material("ffd975" if k%10==0 else COLORS[k%10]))
 	return st.commit()
+
+

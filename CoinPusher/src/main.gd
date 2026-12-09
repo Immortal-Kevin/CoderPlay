@@ -93,7 +93,7 @@ func _input(e):
 		if ui.hold and ui.hit(e.position)!=3: ui.hold=0
 		if ui.hit(e.position)>=0: click=false
 		if ui.page<0 and e.position.x>165 and e.position.x<1115:
-			var edge=board.camera.unproject_position(Vector3(6.95 if game.s.buff[1] else 7.45,3.4,-4.9))
+			var edge=board.camera.unproject_position(Vector3(board.limit(2.0 if game.s.buff[1] else 1.0),3.4,board.DROP_Z))
 			aim=clampf((e.position.x-640)/(edge.x-640),-1,1)
 	if e is InputEventMouseButton and e.button_index==MOUSE_BUTTON_LEFT:
 		if not e.pressed:

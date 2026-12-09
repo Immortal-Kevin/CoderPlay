@@ -21,11 +21,12 @@ func run():
 	g=app.game
 	for i in 95: await physics_frame
 	app.focus=true
+	var seeded=b.bodies.size()
 	if mode.is_valid_int():
 		var n=mode.to_int()
 		while b.bodies.size()<n:
-			var j=b.bodies.size()-308
-			b.spawn(Vector3(j%15-7,2.8+0.27*(j/180),(j/15)%12-5))
+			var j=b.bodies.size()-seeded
+			b.spawn(Vector3(j%13-6,2.8+0.27*(j/130),(j/13)%10-3))
 	elif mode in ["tower","jackpot"]:
 		g.s.queue.append([0,550 if mode=="tower" else 240,mode=="jackpot"])
 		g.dispatch(b)
@@ -38,8 +39,8 @@ func run():
 		if mode=="giant": g.s.buff=[3600,300]
 	elif mode=="capacity":
 		while b.bodies.size()<1051:
-			var j=b.bodies.size()-308
-			b.spawn(Vector3(j%15-7,2.8+0.27*(j/180),(j/15)%12-5))
+			var j=b.bodies.size()-seeded
+			b.spawn(Vector3(j%13-6,2.8+0.27*(j/130),(j/13)%10-3))
 		g.s.queue.append([0,550,false])
 		assert(not g.dispatch(b))
 	initial=b.bodies.size()

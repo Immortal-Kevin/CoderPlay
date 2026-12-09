@@ -1,4 +1,4 @@
-param([string[]]$Cases=@('308','500','1000','1600','2000','5000','normal','giant','tower','jackpot','capacity'))
+param([string[]]$Cases=@('255','500','1000','1600','2000','5000','normal','giant','tower','jackpot','capacity'))
 Set-Location "$PSScriptRoot/.."
 $godot=(Get-Item .tools/*win64.exe).FullName
 foreach($case in $Cases){
@@ -16,6 +16,7 @@ foreach($case in $Cases){
  $data=$line.Substring(7) | ConvertFrom-Json
  $data | Add-Member peakBytes $peak
  $data | Add-Member cpuCores ($cpu/$watch.Elapsed.TotalSeconds)
- $data | ConvertTo-Json -Compress -Depth 6 | Add-Content docs/bench.jsonl
+ $data | ConvertTo-Json -Compress -Depth 6 | Add-Content docs/bench-1.0.1.jsonl
  Write-Output "$case $($data.fps) $($data.leaks)"
 }
+

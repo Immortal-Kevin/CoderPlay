@@ -1,0 +1,9 @@
+Shortcut target verified
+portable exit=0 files=14 bytes=97176919 ram=270684160 snapshots=1 sizes=35476
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.9175 - Compatibility - Using Device: Intel - Intel(R) Arc(TM) B390 GPU
+
+install-test exit=0 files=14 bytes=97176919 ram=270213120 snapshots=3 sizes=35476,35476,35196
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.9175 - Compatibility - Using Device: Intel - Intel(R) Arc(TM) B390 GPU
+

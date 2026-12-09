@@ -67,14 +67,19 @@ func _draw():
 		if foot: label(p.x,p.y+17,foot,15,col,108)
 		if i==3 and hold: draw_arc(p,62,-PI/2,-PI/2+TAU*minf(1,(now-hold)/1000.0),64,GOLD,6)
 	for i in (2 if s.auto else 1):
-		var px=(host.aim if i==0 else g.scan_x())*(6.95 if s.buff[1] else 7.45)
-		var p=host.board.camera.unproject_position(Vector3(px,3.4,-4.9))
+		var px=(host.aim if i==0 else g.scan_x())*host.board.limit(2.0 if s.buff[1] else 1.0)
+		var p=host.board.camera.unproject_position(Vector3(px,3.4,host.board.DROP_Z))
 		var col=MINT if i else GOLD
 		for row in 5: panel(p.x-12+row*2,p.y-24+row*4,24-row*4,4,col)
 		draw_circle(p,7,col,false,3)
-	for x in [-6.8,0,6.8]:
+	var loss_mid=host.board.RETURN_HALF+host.board.LOSS/2
+	for x in [-loss_mid,0,loss_mid]:
 		var out=host.board.camera.unproject_position(Vector3(x,-0.5,7.7))
-		label(out.x,out.y+2,tr2("回收 70%","RETURN 70%") if x==0 else tr2("损失 15%","LOSS 15%"),14,INK,110)
+		if x==0:
+			label(out.x,out.y+2,tr2("回收 82.35%","RETURN 82.35%"),15,INK,180)
+		else:
+			label(out.x,out.y-6,tr2("损失","LOSS"),12,INK,54)
+			label(out.x,out.y+9,"8.82%",12,INK,54)
 	panel(344,711,592,74)
 	label(640,731,"%s    %d / %d"%[titles[4],s.luck,g.threshold()],17,MINT)
 	panel(366,748,548,7,EDGE)
@@ -87,8 +92,8 @@ func _draw():
 	if hover in [0,1,4] and page<0:
 		var i=[0,1,4].find(hover)
 		var l=s.levels[i]
-		panel(384,637,512,48)
-		label(640,660,"Lv.%d    %s   →   %s    /    %d"%[l,effect(i,l),effect(i,l+1) if g.price(i) else "MAX",g.price(i)],18,GOLD,510)
+		panel(384,590,512,48)
+		label(640,613,"Lv.%d    %s   →   %s    /    %d"%[l,effect(i,l),effect(i,l+1) if g.price(i) else "MAX",g.price(i)],18,GOLD,510)
 	if host.paused or host.warm>0:
 		panel(485,360,310,66)
 		label(640,393,tr2("铺币中…","PREPARING…") if host.warm else tr2("已暂停","PAUSED"),23)

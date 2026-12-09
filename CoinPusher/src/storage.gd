@@ -5,6 +5,12 @@ var recovered=""
 var broken=false
 var locked=false
 var fault=false
+func _init():
+	# Packaging smoke tests use a fresh namespace without touching player saves.
+	var sandbox=OS.get_environment("COINPUSHER_QA_ID")
+	if sandbox.length()==32 and sandbox.is_valid_hex_number(false):
+		path="user://qa-"+sandbox+"/"
+
 func acquire():
 	DirAccess.make_dir_recursive_absolute(path)
 	var dir=path+"writer"
@@ -44,7 +50,7 @@ func read_one(file):
 	if digest(bytes)!=expected: return null
 	var data=bytes_to_var(bytes)
 	if not data is Dictionary or not data.has_all(["schema","s","utc","coins","rng","phase","next","serial","paused"]): return null
-	if data.schema!=1 or not data.s is Dictionary or not data.coins is Array: return null
+	if data.schema not in [1,2] or not data.s is Dictionary or not data.coins is Array: return null
 	if not data.s.has_all(["wallet","levels","cfg","queue","mint","buff","scan"]): return null
 	return data
 func latest():
@@ -72,7 +78,7 @@ func save(g,b,paused,utc):
 		var i=b.bodies[id]
 		var rb=i.b
 		coins.append([id,i.d,i.k,i.s,rb.transform,rb.linear_velocity,rb.angular_velocity,rb.sleeping])
-	var data={"schema":1,"serial":serial+1,"utc":utc,"s":g.s,"coins":coins,"rng":g.rng.state,"next":b.next_id,"phase":b.phase,"paused":paused}
+	var data={"schema":2,"serial":serial+1,"utc":utc,"s":g.s,"coins":coins,"rng":g.rng.state,"next":b.next_id,"phase":b.phase,"paused":paused}
 	var bytes=var_to_bytes(data)
 	var tmp=path+"writing.tmp"
 	var f=FileAccess.open(tmp,FileAccess.WRITE)
@@ -105,6 +111,7 @@ func restore(d,g,b,now):
 		rb.linear_velocity=c[5]
 		rb.angular_velocity=c[6]
 		rb.sleeping=c[7]
+	if d.schema==1: b.migrate_legacy()
 	return g.produce(clampi(now-d.utc,0,3600000),true)
 func isolate():
 	var folder=path+"archive-"+str(Time.get_unix_time_from_system())+"/"

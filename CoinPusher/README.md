@@ -1,4 +1,4 @@
-# Coin Pusher Simulator 1.0
+# Coin Pusher Simulator 1.0.1
 离线、静音的单人 3D 推币游戏。金币只在游戏中有效。Offline single-player 3D coin pusher. No real money.
 
 ## 运行 / Run
@@ -24,3 +24,6 @@ python scripts/tools.py
 ~~~
 最后两条分别是核显压力测试和独立后台 30 分钟测试。报告见源码 docs。生产上限 1600，拥挤时暂缓生成，不保证极限投币吞吐。未验证所有硬件或显示缩放。无 Steam SDK。
 Original code uses Apache-2.0. See LICENSE, NOTICE, DEPENDENCIES.md and licenses/ for third-party terms.
+
+## 1.0.1 机台
+投币端中央梯形凸起，侧墙向前收窄，推板中央平直、两肩后退。出口实际宽度 1.2 / 11.2 / 1.2，界面显示宽度占比，物理回收率取决于币的实际位置。新局铺设 155 枚后随机增加 100 枚。旧版首次读档会把与新机台相交的币移到安全位置，保留 ID、钱包和等级。请退出旧版后使用新版，避免交替读写不同格式的存档。建议升级前备份 profiles 文件夹。

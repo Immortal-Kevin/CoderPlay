@@ -10,10 +10,10 @@ if($LASTEXITCODE -or (Select-String -Path .tools/export.log -Pattern 'SCRIPT ERR
 Copy-Item LICENSE,NOTICE,THIRD_PARTY_NOTICES.md,ASSET_LICENSES.md,DEPENDENCIES.md,README.md -Destination $dest -Force
 Copy-Item licenses -Destination $dest -Recurse -Force
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-$zip="$PWD/dist\CoinPusher-1.0-win64.zip"
+$zip="$PWD/dist\CoinPusher-1.0.1-win64.zip"
 if(Test-Path $zip){Remove-Item -LiteralPath $zip}
 [IO.Compression.ZipFile]::CreateFromDirectory("$PWD/$dest",$zip)
-& "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:System.Windows.Forms.dll /resource:dist\CoinPusher-1.0-win64.zip,portable /out:dist\CoinPusher-1.0-Setup.exe scripts\Setup.cs
+& "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:System.Windows.Forms.dll /resource:dist\CoinPusher-1.0.1-win64.zip,portable /out:dist\CoinPusher-1.0.1-Setup.exe scripts\Setup.cs
 if($LASTEXITCODE){throw 'Installer compilation failed'}
-Get-ChildItem dist\CoinPusher-1.0* | Select-Object Name,Length
+Get-ChildItem dist\CoinPusher-1.0.1* | Select-Object Name,Length
 
