@@ -22,5 +22,5 @@ python scripts/tools.py
 ./scripts/bench.ps1
 ./scripts/soak.ps1
 ~~~
-最后两条分别是核显压力测试和独立后台八小时测试。报告见源码 docs。生产上限 1600，拥挤时暂缓生成，不保证极限投币吞吐。未验证所有硬件或显示缩放。无 Steam SDK。
+最后两条分别是核显压力测试和独立后台 30 分钟测试。报告见源码 docs。生产上限 1600，拥挤时暂缓生成，不保证极限投币吞吐。未验证所有硬件或显示缩放。无 Steam SDK。
 Original code uses Apache-2.0. See LICENSE, NOTICE, DEPENDENCIES.md and licenses/ for third-party terms.

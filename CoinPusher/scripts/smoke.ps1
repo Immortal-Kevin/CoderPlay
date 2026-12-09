@@ -7,6 +7,9 @@ $save=Join-Path $env:APPDATA 'CoinPusher/profiles'
 if(Test-Path -LiteralPath $save){throw 'Existing profile detected. Run on a fresh Windows test account.'}
 $setup=Start-Process "$root/dist/CoinPusher-1.0-Setup.exe" -WorkingDirectory $session -ArgumentList '/verify' -WindowStyle Hidden -PassThru -Wait
 if($setup.ExitCode -ne 0){throw 'Install failed'}
+$shortcut=(New-Object -ComObject WScript.Shell).CreateShortcut("$session/CoinPusher.lnk")
+if($shortcut.TargetPath -ne (Join-Path $session 'install-test\CoinPusher.exe')){throw 'Invalid shortcut target'}
+Write-Output 'Shortcut target verified'
 Expand-Archive "$root/dist/CoinPusher-1.0-win64.zip" "$session/portable"
 foreach($type in 'portable','install-test'){
  $dir="$session/$type"
@@ -17,7 +20,8 @@ foreach($type in 'portable','install-test'){
  }
  if($files.Count -ne (Get-ChildItem "$root/dist/CoinPusher" -File -Recurse).Count){throw 'Missing files'}
  $log="$session/$type.log"
- $p=Start-Process "$dir/CoinPusher.exe" -ArgumentList "--log-file $log" -WorkingDirectory $dir -PassThru -WindowStyle Hidden
+ $binary=if($type -eq "portable"){"$dir/CoinPusher.exe"}else{$shortcut.TargetPath}
+ $p=Start-Process $binary -ArgumentList "--log-file $log" -WorkingDirectory $dir -PassThru -WindowStyle Hidden
  Start-Sleep -Seconds 5
  $p.Refresh()
  if($p.HasExited){throw "Startup failed $log"}

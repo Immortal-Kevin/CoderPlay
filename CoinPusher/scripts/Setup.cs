@@ -25,13 +25,13 @@ class Setup {
                     if (item.Name.Length>0) item.ExtractToFile(target,true);
                 }
             }
-            if (!test) {
+            {
                 dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
-                dynamic link=shell.CreateShortcut(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs),"CoinPusher.lnk"));
+                dynamic link=shell.CreateShortcut(Path.Combine(test ? Environment.CurrentDirectory : Environment.GetFolderPath(Environment.SpecialFolder.Programs),"CoinPusher.lnk"));
                 link.TargetPath=Path.Combine(folder,"CoinPusher.exe");
                 link.WorkingDirectory=folder;
                 link.Save();
-                MessageBox.Show("安装完成，请从开始菜单启动。\nInstalled. Launch from Start.\n"+folder,"CoinPusher");
+                if (!test) MessageBox.Show("安装完成，请从开始菜单启动。\nInstalled. Launch from Start.\n"+folder,"CoinPusher");
             }
             return 0;
         } catch(Exception e) {
