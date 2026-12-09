@@ -1,0 +1,4 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.9175 - Compatibility - Using Device: Intel - Intel(R) Arc(TM) B390 GPU
+
+P0 4.5.1-stable (official) GPU Intel(R) Arc(TM) B390 GPU position (0.00149, 0.07326, 1.538565) fps 60.0
