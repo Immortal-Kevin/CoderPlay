@@ -4,3 +4,4 @@ src/.godot/
 *.log
 *.tmp
 __pycache__/
+docs/soak.txt

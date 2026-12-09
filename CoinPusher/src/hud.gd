@@ -138,8 +138,8 @@ func menu_click(p):
 	editing=false
 	if p.y>=130 and p.y<=190:
 		confirm=false
-		if p.x>=970: page=-1
-		elif p.x>=268: page=clampi(int((p.x-268)/176),0,3)
+		if p.x>=970 and p.x<=1040: page=-1
+		elif p.x>=268 and p.x<970: page=clampi(int((p.x-268)/176),0,3)
 		return
 	var i=roundi((p.y-250)/82)
 	if p.x<285 or p.x>995 or i<0 or abs(p.y-250-i*82)>31: return

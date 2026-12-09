@@ -6,6 +6,7 @@ var game=Game.new()
 var ui=preload("res://hud.gd").new()
 var warm=90
 var paused=false
+var saving_exit=false
 var focus=true
 var aim=0.0
 var click=false
@@ -50,8 +51,11 @@ func apply_config():
 	var c=game.s.cfg
 	Engine.max_fps=c.fps
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-	get_window().mode=Window.MODE_FULLSCREEN if c.mode==2 else Window.MODE_WINDOWED
-	get_window().borderless=c.mode==1
+	if c.mode==2:
+		get_window().mode=Window.MODE_FULLSCREEN
+	else:
+		get_window().mode=Window.MODE_WINDOWED
+		get_window().borderless=c.mode==1
 	game.protect()
 func clear_input():
 	click=false
@@ -62,7 +66,7 @@ func clear_input():
 func active():
 	return not invalid and focus and not paused and ui.page<0 and warm==0
 func _input(e):
-	if not is_node_ready(): return
+	if not is_node_ready() or not focus: return
 	if invalid and not (e is InputEventMouseButton and e.pressed and e.position.y>545 and e.position.y<610): return
 	if e is InputEventKey:
 		if e.keycode==KEY_SPACE and not e.pressed: space=false
@@ -87,6 +91,7 @@ func _input(e):
 		ui.mouse=e.position
 		if ui.drag>=0: ui.slide(e.position.x)
 		if ui.hold and ui.hit(e.position)!=3: ui.hold=0
+		if ui.hit(e.position)>=0: click=false
 		if ui.page<0 and e.position.x>165 and e.position.x<1115:
 			var edge=board.camera.unproject_position(Vector3(6.95 if game.s.buff[1] else 7.45,3.4,-4.9))
 			aim=clampf((e.position.x-640)/(edge.x-640),-1,1)
@@ -112,8 +117,12 @@ func _input(e):
 			paused=not paused
 		elif active():
 			if i in [0,1,4]:
-				game.upgrade([0,1,4].find(i))
-			elif i==6: game.toggle()
+				var route=[0,1,4].find(i)
+				if not game.upgrade(route) and game.price(route)>0:
+					ui.toast(ui.tr2("余额不足","Not enough coins"))
+			elif i==6:
+				game.toggle()
+				if not game.s.unlocked: ui.toast(ui.tr2("解锁需要 5000 币","Requires 5000 coins"))
 			elif Rect2(178,95,924,610).has_point(e.position):
 				click=true
 				pending=true
@@ -121,6 +130,9 @@ func _physics_process(_dt):
 	sync_physics()
 	if warm>0:
 		warm-=1
+		if warm==0 and saving_exit:
+			saving_exit=false
+			save_game(true)
 		return
 	if active():
 		game.tick(board,click or space or pending,aim)
@@ -130,7 +142,7 @@ func _process(_dt):
 	var now=Time.get_ticks_msec()
 	var ms=now-clock
 	clock=now
-	if not invalid and not paused and ui.page<0 and warm==0 and ms<5000: game.produce(ms)
+	if not invalid and not paused and ui.page<0 and warm==0 and ms>=0: game.produce(mini(ms,3600000))
 	if ui.hold and now-ui.hold>=1000:
 		ui.hold=0
 		save_game(true)
@@ -182,14 +194,11 @@ func _notification(what):
 	if not is_node_ready(): return
 	if what==NOTIFICATION_WM_CLOSE_REQUEST:
 		if invalid or isolated: get_tree().quit()
-		elif warm>0: close_when_ready()
+		elif warm>0: saving_exit=true
 		else: save_game(true)
 	elif what==NOTIFICATION_APPLICATION_FOCUS_OUT or what==NOTIFICATION_APPLICATION_FOCUS_IN:
 		focus=what==NOTIFICATION_APPLICATION_FOCUS_IN
 		clear_input()
 		sync_physics()
-func close_when_ready():
-	while warm>0: await get_tree().physics_frame
-	save_game(true)
 func _exit_tree():
 	store.release()

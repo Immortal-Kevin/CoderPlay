@@ -173,11 +173,11 @@ func reward(q):
 	if bodies.size()+q[1]>CAP: return false
 	if q[0]>0:
 		var y=ceiling(0,-4.9,0.6,3.4)
-		if y>8: return false
+		if y>14: return false
 		spawn(Vector3(0,y,-4.9),1.2,q[0],"special")
 	else:
 		var y=ceiling(0,0,4.7,3.5)
-		if y>9: return false
+		if y>14: return false
 		for offset in hexagon(q[1]):
 			spawn(Vector3(0,y,0)+offset,1.0,0,"jackpot" if q[2] else "tower")
 	return true

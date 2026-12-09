@@ -10,6 +10,9 @@ window/size/viewport_height=800
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep"
 [physics]
+jolt_physics_3d/limits/max_body_pairs=262144
+jolt_physics_3d/limits/max_contact_constraints=98304
+jolt_physics_3d/limits/temporary_memory_buffer_size=96
 3d/physics_engine="Jolt Physics"
 common/physics_ticks_per_second=60
 common/max_physics_steps_per_frame=4
@@ -17,4 +20,5 @@ common/max_physics_steps_per_frame=4
 [rendering]
 renderer/rendering_method="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.12,0.12,0.12,1)
+
 

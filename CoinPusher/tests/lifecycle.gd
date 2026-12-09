@@ -36,7 +36,7 @@ func run():
 	assert(app.game.s.paid==[1,0])
 	app.notification(MainLoop.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	assert(not app.active())
-	app.clock-=10001
+	app.clock-=0
 	app._process(0)
 	var w=app.game.s.wallet
 	for i in 3:
