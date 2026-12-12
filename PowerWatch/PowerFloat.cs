@@ -3,7 +3,8 @@ sealed class PowerFloat:Form {
         FormBorderStyle=FormBorderStyle.None,StartPosition=FormStartPosition.Manual,
         ShowInTaskbar=false,TopMost=true,Opacity=0.40,BackColor=Color.FromArgb(16,25,35)
     };
-    readonly Label now,high;
+    readonly Label now,high,badge;
+    readonly int compactHeight,expandedHeight;
     internal readonly Button RestoreButton,ExitButton;
     readonly ToolTip tips=new();
     public PowerFloat(Action restore,Action exit){
@@ -14,6 +15,7 @@ sealed class PowerFloat:Form {
         float scale=DeviceDpi/96f;
         int Px(int n)=>(int)Math.Round(n*scale);
         ClientSize=new Size(Px(278),Px(64));
+        compactHeight=Height;expandedHeight=Px(83);
         void Drag(Control c){
             Point start=default;
             c.Cursor=Cursors.SizeAll;
@@ -50,6 +52,8 @@ sealed class PowerFloat:Form {
         }
         Field(12,4,"实时功耗",12,"A8BCD1");Field(108,4,"最高功耗",12,"A8BCD1");
         now=Field(12,25,"—",17,"68E5C0");high=Field(108,25,"—",17,"F4F8FF");
+        badge=Field(12,54,"",12,"FFCD86");
+        badge.Width=Px(254);badge.Visible=false;
         Button Make(int x,string icon,string name,Action action){
             var b=new Button{Text=icon,AccessibleName=name,Cursor=Cursors.Hand,
                 Bounds=new Rectangle(Px(x),Px(17),Px(30),Px(30)),FlatStyle=FlatStyle.Flat,
@@ -64,5 +68,13 @@ sealed class PowerFloat:Form {
         FormClosed+=(_,_)=>exit();
         Disposed+=(_,_)=>{tips.Dispose();backdrop.Dispose();};
     }
-    public void Display(string a,string b){now.Text=a;high.Text=b;}
+    public void Display(string a,string b,string settings){
+        now.Text=a;high.Text=b;
+        if(badge.Text==settings)return;
+        badge.Text=settings;
+        badge.Visible=settings.Length>0;
+        Height=settings.Length>0?expandedHeight:compactHeight;
+        var area=Screen.FromControl(this).WorkingArea;
+        if(Bottom>area.Bottom)Top=Math.Max(area.Top,area.Bottom-Height);
+    }
 }

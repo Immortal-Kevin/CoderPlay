@@ -7,6 +7,30 @@ static class Program {
     [STAThread]
     static void Main(string[] args){
         ApplicationConfiguration.Initialize();
+        if(args.Contains("--power-test")){
+            Console.WriteLine(string.Join(", ",Topology.Read()));
+            Console.WriteLine(PowerMode.Probe());
+            if(args.Contains("--inactive-plan"))new PowerMode().TestInactive();
+            if(PowerMode.Adjust(20,60,5)!=20 || PowerMode.Adjust(100,1,50)!=100 || PowerMode.Adjust(80,30,15)!=70 || PowerMode.Adjust(50,10,15)!=55)throw new Exception();
+            using var panel=new PowerPanel(new PowerMode(),()=>18f);
+            panel.Opacity=0;panel.Show();Application.DoEvents();
+            Console.WriteLine($"outside={panel.Controls.Cast<Control>().Count(c=>!panel.ClientRectangle.Contains(c.Bounds))}");
+            Console.WriteLine($"dpi={panel.DeviceDpi} size={panel.ClientSize}");
+            foreach(Control c in panel.Controls.Cast<Control>().Concat(panel.Controls.OfType<FlowLayoutPanel>().Single().Controls.Cast<Control>())){
+                if(c is Label or Button && c.Text!=""){
+                    var size=TextRenderer.MeasureText(c.Text,c.Font);
+                    if(size.Width>c.Width || size.Height>c.Height)Console.WriteLine($"clip {c.Text} {size} {c.Size}");
+                }
+            }
+            using var overlay=new PowerFloat(()=>{},()=>{});
+            var compact=overlay.Height;
+            overlay.Display("12 W","32 W","活跃上限 100%  ·  节能  ·  目标 50 W");
+            var badge=overlay.Controls.OfType<Label>().Single(l=>l.Text.Contains("目标"));
+            if(overlay.Height<=compact || !overlay.ClientRectangle.Contains(badge.Bounds) || TextRenderer.MeasureText(badge.Text,badge.Font).Width>badge.Width)throw new Exception("badge clipped");
+            overlay.Display("12 W","32 W","");
+            if(overlay.Height!=compact)throw new Exception("badge collapse");
+            panel.Close();return;
+        }
         if(args.Contains("--test")){
             var reader=new Reader();
             try {
@@ -91,6 +115,7 @@ class Reader {
 }
 
 class Dashboard:Form {
+    readonly PowerMode mode=new();
     readonly Reader reader=new();
     readonly bool admin=new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator);
     readonly float?[] peak=new float?[5];
@@ -131,7 +156,10 @@ class Dashboard:Form {
             max[i]=AddText("—",340,y,142,19,"D1DCED",true);
         }
         source=AddText("",26,333,460,13,"A8BCD1");
-        AddText("— 表示暂无读数。CPU 封装可能包含核显功耗。",26,370,462,13,"A8BCD1");
+        var controlButton=new Button{Text="核心与功耗",Bounds=new(26,371,456,34),FlatStyle=FlatStyle.Flat,BackColor=Ink("213143"),ForeColor=Ink("68E5C0")};
+        controlButton.FlatAppearance.BorderSize=0;
+        controlButton.Click+=(_,_)=>{using var panel=new PowerPanel(mode,()=>current[0]);panel.ShowDialog(this);};
+        Controls.Add(controlButton);
         ActionButton("重置最高",26,100,()=>{Array.Copy(current,peak,5);Render();});
         ActionButton("传感器详情",137,109,()=>MessageBox.Show(this,reader.Report,"传感器详情"));
         var pin=new CheckBox{Text="置顶",Bounds=new Rectangle(263,412,70,36),ForeColor=Color.White};
@@ -163,7 +191,7 @@ class Dashboard:Form {
                 floating.Location=new Point(area.Right-floating.Width-20,area.Top+20);
             }
             Hide();
-            floating.Display(live[0].Text,max[0].Text);
+            floating.Display(live[0].Text,max[0].Text,mode.Badge);
             floating.Show();
         });
     }
@@ -198,7 +226,7 @@ class Dashboard:Form {
         for(int i=0;i<5;i++){
             string Format(float? v)=>v==null?"—":i==4?$"{v:0.#} °C":$"{v:0.00} W";
             live[i].Text=Format(current[i]);max[i].Text=Format(peak[i]);
-            if(i==0 && floating is {Visible:true})floating.Display(live[0].Text,max[0].Text);
+            if(i==0 && floating is {Visible:true})floating.Display(live[0].Text,max[0].Text,mode.Badge);
         }
     }
     async Task Run(){
@@ -210,10 +238,12 @@ class Dashboard:Form {
                     status.Text=$"●  {DateTime.Now:HH:mm:ss}    每秒刷新";
                     source.Text="整机  ·  "+reader.TotalSource+(!admin?"    |    部分传感器需管理员权限":"");
                 } catch(Exception e){current=new float?[5];status.Text="读取失败，正在重试";source.Text=e.Message;}
+                mode.Sample(current[0]);
+                if(mode.Running || mode.Error!="")source.Text=mode.Status;
                 Render();
                 await Task.Delay(1000,stop.Token);
             }
         } catch(OperationCanceledException){}
-        finally{try{await Task.Run(reader.Close);}finally{finished=true;Close();}}
+        finally{mode.Restore();if(mode.Error!="")MessageBox.Show(mode.Error);try{await Task.Run(reader.Close);}finally{finished=true;Close();}}
     }
 }
