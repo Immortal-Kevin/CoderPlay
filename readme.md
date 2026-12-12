@@ -17,6 +17,7 @@ CoderPlay 收集可在本地运行的小工具，目标是在没有网络时也�
 | [Desktop Goose](Desktop%20Goose/) | Windows 11 本地桌面宠物，支持活动范围设置、产蛋孵化、家族记录与存档备份。 |
 | [FFT Playground](FFT%20Playground/) | 离线振动信号模拟、FFT 频谱与包络分析教学工具，支持中英文界面。 |
 | Chinglish Simulator | 基于本地语言模型的中译英工具，可调节中式英语风格与语气。 |
+| [PowerWatch](PowerWatch/) | Windows 本地功耗监测。查看可用传感器的实时与最高功耗、CPU 封装温度，最小化后用半透明置顶浮窗查看整机功耗。 [下载 v1.0.0](https://github.com/Immortal-Kevin/CoderPlay/releases/tag/powerwatch-v1.0.0) |
 | Simple Generator | 本地图片生成、风格转换与提示词中译英。 |
 | Tapper | 可配置间隔的 Windows 鼠标连点器。 |
 | TypingTrainer | 离线打字训练、文本导入、成绩统计与历史记录。 |
@@ -40,6 +41,7 @@ CoderPlay brings together small local utilities for everyday tasks, including us
 | [Desktop Goose](Desktop%20Goose/) | A local Windows 11 desktop pet with configurable roaming areas, egg laying and hatching, family records and save backups. |
 | [FFT Playground](FFT%20Playground/) | Offline vibration signal simulation, FFT spectra and envelope analysis for learning, with Chinese and English interfaces. |
 | Chinglish Simulator | Local-model Chinese-to-English translation with adjustable Chinglish style and tone. |
+| [PowerWatch](PowerWatch/) | Local Windows monitor for live and peak power readings and CPU package temperature. Minimize to a translucent, always-on-top system power display. [Download v1.0.0](https://github.com/Immortal-Kevin/CoderPlay/releases/tag/powerwatch-v1.0.0) |
 | Simple Generator | Local image generation, style conversion and Chinese-to-English prompt translation. |
 | Tapper | A Windows mouse auto-clicker with configurable intervals. |
 | TypingTrainer | Offline typing practice, text import, performance statistics and history. |
@@ -63,6 +65,7 @@ CoderPlay は、インターネットに接続できないときにも日常の�
 | [Desktop Goose](Desktop%20Goose/) | Windows 11 用ローカルデスクトップペット。活動範囲の設定、産卵・孵化、家族記録、セーブデータのバックアップに対応。 |
 | [FFT Playground](FFT%20Playground/) | 振動信号のシミュレーション、FFT スペクトル、包絡線解析を学ぶオフラインツール。中国語・英語 UI に対応。 |
 | Chinglish Simulator | ローカル言語モデルによる中国語から英語への翻訳。中国語風の英語表現や口調を調整可能。 |
+| [PowerWatch](PowerWatch/) | Windows 用の電力モニター。消費電力と CPU パッケージ温度の現在値と最大値を表示。最小化すると半透明の最前面ウィンドウでシステム全体の消費電力を確認できます。 [ダウンロード v1.0.0](https://github.com/Immortal-Kevin/CoderPlay/releases/tag/powerwatch-v1.0.0) |
 | Simple Generator | ローカル画像生成、スタイル変換、プロンプトの中国語から英語への翻訳。 |
 | Tapper | クリック間隔を設定できる Windows 用マウス連打ツール。 |
 | TypingTrainer | オフラインのタイピング練習、文章の取り込み、成績集計、履歴管理。 |
@@ -86,6 +89,7 @@ CoderPlay는 인터넷 연결 없이도 일상적인 작업에 활용할 수 있
 | [Desktop Goose](Desktop%20Goose/) | Windows 11 로컬 바탕 화면 반려동물. 활동 범위 설정, 알 낳기와 부화, 가족 기록 및 저장 데이터 백업 지원. |
 | [FFT Playground](FFT%20Playground/) | 진동 신호 시뮬레이션, FFT 스펙트럼 및 포락선 분석을 학습하는 오프라인 도구. 중국어·영어 UI 지원. |
 | Chinglish Simulator | 로컬 언어 모델 기반 중국어에서 영어로의 번역 도구로, 중국어식 영어 표현과 어조를 조절. |
+| [PowerWatch](PowerWatch/) | Windows용 전력 모니터. 소비 전력과 CPU 패키지 온도의 현재값과 최댓값을 표시합니다. 최소화하면 반투명 창이 항상 위에 표시되어 전체 소비 전력을 확인할 수 있습니다. [다운로드 v1.0.0](https://github.com/Immortal-Kevin/CoderPlay/releases/tag/powerwatch-v1.0.0) |
 | Simple Generator | 로컬 이미지 생성, 스타일 변환 및 중국어 프롬프트의 영어 번역. |
 | Tapper | 클릭 간격을 설정할 수 있는 Windows 마우스 자동 클릭 도구. |
 | TypingTrainer | 오프라인 타자 연습, 텍스트 가져오기, 성적 통계 및 기록 관리. |
@@ -109,6 +113,7 @@ CoderPlay объединяет локальные утилиты для повс
 | [Desktop Goose](Desktop%20Goose/) | Локальный настольный питомец для Windows 11 с настройкой зоны прогулок, откладыванием и высиживанием яиц, семейной историей и резервным копированием сохранений. |
 | [FFT Playground](FFT%20Playground/) | Офлайн-инструмент для изучения моделирования вибрационных сигналов, спектров FFT и анализа огибающей, с китайским и английским интерфейсами. |
 | Chinglish Simulator | Перевод с китайского на английский с помощью локальной языковой модели, с настройкой стиля Chinglish и тона. |
+| [PowerWatch](PowerWatch/) | Монитор энергопотребления для Windows. Показывает текущую и пиковую мощность и температуру процессора. При сворачивании общая мощность видна в полупрозрачном окне поверх других окон. [Скачать v1.0.0](https://github.com/Immortal-Kevin/CoderPlay/releases/tag/powerwatch-v1.0.0) |
 | Simple Generator | Локальная генерация изображений, преобразование стиля и перевод запросов с китайского на английский. |
 | Tapper | Автокликер мыши для Windows с настраиваемыми интервалами. |
 | TypingTrainer | Офлайн-тренировка печати, импорт текстов, статистика результатов и история. |
@@ -132,6 +137,7 @@ CoderPlay reúne pequeñas herramientas locales para tareas cotidianas, incluso 
 | [Desktop Goose](Desktop%20Goose/) | Mascota de escritorio local para Windows 11, con zona de movimiento configurable, puesta e incubación de huevos, registro familiar y copias de seguridad de las partidas. |
 | [FFT Playground](FFT%20Playground/) | Herramienta educativa sin conexión para simular señales de vibración y analizar espectros FFT y envolventes, con interfaz en chino e inglés. |
 | Chinglish Simulator | Traducción del chino al inglés mediante un modelo local, con estilo Chinglish y tono ajustables. |
+| [PowerWatch](PowerWatch/) | Monitor local para Windows. Muestra los valores actuales y máximos de potencia y temperatura del encapsulado de la CPU. Al minimizarlo, una ventana semitransparente siempre visible muestra la potencia total. [Descargar v1.0.0](https://github.com/Immortal-Kevin/CoderPlay/releases/tag/powerwatch-v1.0.0) |
 | Simple Generator | Generación local de imágenes, conversión de estilo y traducción de instrucciones del chino al inglés. |
 | Tapper | Clics automáticos del ratón en Windows con intervalos configurables. |
 | TypingTrainer | Práctica de mecanografía sin conexión, importación de textos, estadísticas e historial. |
